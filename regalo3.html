@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carta para mi amor — Girasoles / Rosas</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* ====== Tema base (Girasoles) ====== */
+        --amarillo: #ffc928;
+        --amarillo-suave: #ffeaa7;
+        --miel: #f7c948;
+        --crema: #fff9e9;
+        --chocolate: #5a3e2b;
+        --marron: #8a5a37;
+        --verde: #3a5f41;
+        --borde-floral: #f8e6ab;
+        --sombra: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --bg-a: #fff7d9;
+        --bg-b: #fff2c7;
+        --t1: #3c3126;
+        --t2: #7a5b3e;
+        --pill-bg: linear-gradient(180deg, #fffdf6 0%, #fff7d4 100%);
+        --pill-bd: #f2d480;
+        --pill-shadow: 0 10px 22px rgba(247, 201, 72, 0.25);
+        --emoji: "🌻";
+      }
+      /* ====== Tema Rosas ====== */
+      [data-theme="roses"] {
+        --amarillo: #ff6b81;
+        --amarillo-suave: #ffd1da;
+        --miel: #ff4d6d;
+        --crema: #fff3f6;
+        --chocolate: #5a2a33;
+        --marron: #7a3442;
+        --verde: #2f5f46;
+        --borde-floral: #f5b2c1;
+        --bg-a: #ffe6ee;
+        --bg-b: #ffeef3;
+        --t1: #3a2530;
+        --t2: #8a5668;
+        --pill-bg: linear-gradient(180deg, #fff6f9 0%, #ffe1ea 100%);
+        --pill-bd: #f5b2c1;
+        --pill-shadow: 0 10px 22px rgba(255, 120, 150, 0.22);
+        --emoji: "🌹";
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        color: var(--t1);
+        font-family: "Quicksand", system-ui, -apple-system, Segoe UI, Roboto,
+          Arial, sans-serif;
+        background: radial-gradient(
+            1200px 800px at 20% -10%,
+            var(--bg-a) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 700px at 110% 10%,
+            var(--bg-b) 0%,
+            transparent 55%
+          ),
+          linear-gradient(180deg, #fff 0%, var(--crema) 100%);
+      }
+
+      .wrap {
+        max-width: 880px;
+        margin: 32px auto;
+        padding: clamp(16px, 3vw, 28px);
+      }
+      .themeBar {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 6px 0 14px;
+      }
+      .tbtn {
+        border: 0;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+      }
+      .tbtn.sun {
+        background: linear-gradient(135deg, #ffd24a, #f7c14a);
+        color: #3a2a1f;
+      }
+      .tbtn.rose {
+        background: linear-gradient(135deg, #ff8fab, #ff4d6d);
+        color: #3a1f27;
+      }
+
+      /* Tarjeta principal */
+      .card {
+        position: relative;
+        background: #fffdf6;
+        border-radius: 26px;
+        box-shadow: var(--sombra);
+        overflow: hidden;
+        border: 2px solid var(--borde-floral);
+      }
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+            circle at 42px 42px,
+            var(--amarillo) 0 26px,
+            transparent 27px
+          ),
+          radial-gradient(
+            circle at 42px 42px,
+            color-mix(in srgb, var(--amarillo) 65%, #a35a00) 0 8px,
+            transparent 9px
+          ),
+          conic-gradient(
+            from 0turn at 42px 42px,
+            var(--verde) 0 10deg,
+            transparent 10deg 20deg,
+            var(--verde) 20deg 30deg,
+            transparent 30deg 40deg,
+            var(--verde) 40deg 50deg,
+            transparent 50deg 60deg,
+            var(--verde) 60deg 70deg,
+            transparent 70deg 80deg,
+            var(--verde) 80deg 90deg,
+            transparent 90deg
+          ),
+          radial-gradient(
+            circle at calc(100% - 42px) 42px,
+            var(--amarillo) 0 26px,
+            transparent 27px
+          ),
+          radial-gradient(
+            circle at calc(100% - 42px) 42px,
+            color-mix(in srgb, var(--amarillo) 65%, #a35a00) 0 8px,
+            transparent 9px
+          ),
+          conic-gradient(
+            from 0turn at calc(100% - 42px) 42px,
+            var(--verde) 0 10deg,
+            transparent 10deg 20deg,
+            var(--verde) 20deg 30deg,
+            transparent 30deg 40deg,
+            var(--verde) 40deg 50deg,
+            transparent 50deg 60deg,
+            var(--verde) 60deg 70deg,
+            transparent 70deg 80deg,
+            var(--verde) 80deg 90deg,
+            transparent 90deg
+          ),
+          radial-gradient(
+            circle at 42px calc(100% - 42px),
+            var(--amarillo) 0 26px,
+            transparent 27px
+          ),
+          radial-gradient(
+            circle at 42px calc(100% - 42px),
+            color-mix(in srgb, var(--amarillo) 65%, #a35a00) 0 8px,
+            transparent 9px
+          ),
+          conic-gradient(
+            from 0turn at 42px calc(100% - 42px),
+            var(--verde) 0 10deg,
+            transparent 10deg 20deg,
+            var(--verde) 20deg 30deg,
+            transparent 30deg 40deg,
+            var(--verde) 40deg 50deg,
+            transparent 50deg 60deg,
+            var(--verde) 60deg 70deg,
+            transparent 70deg 80deg,
+            var(--verde) 80deg 90deg,
+            transparent 90deg
+          ),
+          radial-gradient(
+            circle at calc(100% - 42px) calc(100% - 42px),
+            var(--amarillo) 0 26px,
+            transparent 27px
+          ),
+          radial-gradient(
+            circle at calc(100% - 42px) calc(100% - 42px),
+            color-mix(in srgb, var(--amarillo) 65%, #a35a00) 0 8px,
+            transparent 9px
+          ),
+          conic-gradient(
+            from 0turn at calc(100% - 42px) calc(100% - 42px),
+            var(--verde) 0 10deg,
+            transparent 10deg 20deg,
+            var(--verde) 20deg 30deg,
+            transparent 30deg 40deg,
+            var(--verde) 40deg 50deg,
+            transparent 50deg 60deg,
+            var(--verde) 60deg 70deg,
+            transparent 70deg 80deg,
+            var(--verde) 80deg 90deg,
+            transparent 90deg
+          );
+        background-size: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;
+        animation: popCorners 0.9s ease-out forwards 0.15s;
+      }
+      @keyframes popCorners {
+        to {
+          background-size: 84px 84px, 16px 16px, 84px 84px, 84px 84px, 16px 16px,
+            84px 84px, 84px 84px, 16px 16px, 84px 84px, 84px 84px, 16px 16px,
+            84px 84px;
+          background-repeat: no-repeat;
+          background-position: 0 0, 0 0, 0 0, 100% 0, 100% 0, 100% 0, 0 100%,
+            0 100%, 0 100%, 100% 100%, 100% 100%, 100% 100%;
+        }
+      }
+
+      header {
+        padding: clamp(22px, 4vw, 40px) clamp(20px, 4vw, 48px) 0;
+        text-align: center;
+      }
+      .title {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: var(--marron);
+        font-size: clamp(28px, 5vw, 46px);
+        margin: 6px 0 8px;
+      }
+      .subtitle {
+        color: var(--t2);
+        font-weight: 600;
+        font-size: clamp(14px, 2.6vw, 18px);
+        margin: 0 0 14px;
+      }
+      .ribbon {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(
+          180deg,
+          var(--amarillo) 0%,
+          var(--miel) 100%
+        );
+        color: #3c2b17;
+        border-radius: 999px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6),
+          0 6px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      .content {
+        padding: clamp(18px, 3.8vw, 42px);
+        line-height: 1.75;
+        font-size: clamp(15px, 2.5vw, 18px);
+      }
+      .note {
+        background: linear-gradient(180deg, #fffdf6 0%, #fff8dc 100%);
+        border: 1.5px dashed color-mix(in srgb, var(--amarillo) 60%, #000 0%);
+        border-radius: 18px;
+        padding: clamp(14px, 2.5vw, 20px);
+        box-shadow: var(--sombra);
+      }
+      .signature {
+        margin-top: 24px;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(18px, 3vw, 24px);
+        color: var(--chocolate);
+        text-align: right;
+      }
+
+      /* === Mensajitos románticos (reemplazo de fotos) === */
+      .love-cards {
+        margin-top: 22px;
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .love-card {
+        position: relative;
+        border-radius: 18px;
+        padding: 16px 16px 18px 62px;
+        background: var(--pill-bg);
+        border: 2px solid var(--pill-bd);
+        box-shadow: var(--pill-shadow);
+        min-height: 88px;
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .love-card:hover {
+        transform: translateY(-2px);
+      }
+      .love-card .icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        translate: 0 -50%;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 30% 30%, #fff7 0 40%, #0000 60%),
+          linear-gradient(180deg, var(--amarillo-suave), var(--miel));
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08),
+          inset 0 0 0 2px color-mix(in srgb, var(--amarillo) 35%, #000 0%);
+        font-size: 20px;
+      }
+      .love-card .icon::after {
+        content: var(--emoji);
+      }
+      .love-card p {
+        margin: 0;
+        font-weight: 700;
+        color: var(--marron);
+      }
+      .love-card p[contenteditable] {
+        outline: 0;
+      }
+
+      .quote {
+        margin: 28px 0 0;
+        padding: 18px 20px;
+        border-left: 6px solid var(--miel);
+        background: #fffaf0;
+        border-radius: 12px;
+        font-style: italic;
+      }
+      footer {
+        text-align: center;
+        padding: 18px;
+        color: var(--t2);
+        font-size: 14px;
+        background: linear-gradient(
+          180deg,
+          transparent 0%,
+          color-mix(in srgb, var(--amarillo-suave) 60%, #fff 40%) 100%
+        );
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        padding: 12px 18px 28px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        cursor: pointer;
+        font-weight: 700;
+        background: linear-gradient(
+          180deg,
+          var(--amarillo) 0%,
+          var(--miel) 100%
+        );
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+      }
+      .btn:hover {
+        filter: brightness(1.05);
+      }
+
+      /* ==== CIELO con flores que caen ==== */
+      .sky {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .flower-fall {
+        position: absolute;
+        top: -14vh;
+        width: var(--size, 48px);
+        height: var(--size, 48px);
+        animation: flowerFall var(--dur) linear forwards;
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+        transform: translateZ(0) rotate(var(--rot, 0deg));
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+      @keyframes flowerFall {
+        0% {
+          transform: translateY(-14vh) translateX(0) rotate(var(--rot, 0deg));
+        }
+        100% {
+          transform: translateY(116vh) translateX(var(--drift, 0))
+            rotate(calc(var(--rot, 0deg) + 1turn));
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+        .themeBar,
+        .actions,
+        .sky {
+          display: none !important;
+        }
+        .wrap {
+          margin: 0;
+          padding: 0;
+        }
+        .card {
+          border: 2px solid color-mix(in srgb, var(--amarillo) 65%, #fff 35%);
+          box-shadow: none;
+          border-radius: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cielo con flores que caen -->
+    <div class="sky" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <!-- Selector de tema -->
+      <div class="themeBar">
+        <button class="tbtn sun" id="setSun">🌻 Girasoles</button>
+        <button class="tbtn rose" id="setRose">🌹 Rosas</button>
+      </div>
+
+      <article class="card" role="article" aria-label="Carta floral">
+        <header>
+          <span class="ribbon">Para: <span>Mi amor</span> 💛</span>
+          <h1 class="title" id="titleMain">Flores amarillas para ti</h1>
+          <p class="subtitle" id="subtitleMain">
+            Porque cada día contigo florece algo hermoso.
+          </p>
+        </header>
+
+        <section class="content">
+          <div class="note" id="noteMain">
+            <p>
+              Hoy quisiera ponerte en las manos un ramo de flores verdaderas,
+              pero en su lugar te regalo este pequeño rincón que hice para ti.
+              No es un ramo que se marchite, sino un detalle que se queda, como
+              mi amor por ti: creciendo, constante y lleno de vida.
+            </p>
+
+            <p>
+              Tu presencia convierte lo simple en especial, lo común en
+              inolvidable. Cada sonrisa tuya ilumina más que mil girasoles y
+              cada abrazo tuyo me recuerda que el mundo tiene sentido a tu lado.
+            </p>
+
+            <p>
+              No son pétalos lo que caen en tu pantalla, sino pedacitos de lo
+              que siento por ti: ternura, cuidado y la promesa de seguir
+              caminando juntos, regando este amor con con todo mi
+              corazón.
+            </p>
+          </div>
+
+          <!-- 🔁 REEMPLAZO: tres mensajitos románticos -->
+          <div class="love-cards">
+            <div class="love-card">
+              <div class="icon"></div>
+              <p>Eres mi lugar seguro.</p>
+            </div>
+            <div class="love-card">
+              <div class="icon"></div>
+              <p>Gracias por vivir cada día a mi lado.</p>
+            </div>
+            <div class="love-card">
+              <div class="icon"></div>
+              <p>Elegirte es mi decisión favorita.</p>
+            </div>
+          </div>
+
+          <blockquote class="quote" id="quoteMain">
+            “Donde floreces tú, florezco yo, y deseo que este amor siga expandiéndose cada día, más fuerte, más nuestro.”
+          </blockquote>
+          <p class="signature">Con amor, <span>Francisco</span> ❤️‍🔥</p>
+        </section>
+
+        <div class="actions">
+<!--           <button class="btn" onclick="window.print()">
+            🖨️ Imprimir / Guardar PDF
+          </button> -->
+        </div>
+        <footer id="footerText">Hecho con 💛 y flores amarillas.</footer>
+      </article>
+    </div>
+
+    <script>
+      /* ========= Lluvia de FLORES ========= */
+      const sky = document.querySelector(".sky");
+
+      // Sunflower (girasol)
+      const SUNFLOWER_SVG = encodeURIComponent(`
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#FFC928" stroke="#E0A900" stroke-width="1">
+        ${Array.from({ length: 12 }, (_, i) => {
+          const a = (i * 30 * Math.PI) / 180,
+            r = 32,
+            x = 50 + Math.cos(a) * r,
+            y = 50 + Math.sin(a) * r,
+            rx = 14,
+            ry = 26,
+            ra = i * 30;
+          return (
+            '<ellipse cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" rx="' +
+            rx +
+            '" ry="' +
+            ry +
+            '" transform="rotate(' +
+            ra +
+            " " +
+            x +
+            " " +
+            y +
+            ')" />'
+          );
+        }).join("")}
+      </g>
+      <circle cx="50" cy="50" r="18" fill="#6b3f2a"/>
+      <circle cx="50" cy="50" r="10" fill="#7d4b36" opacity=".35"/>
+    </svg>
+  `);
+
+      // Rose (rosa)
+      const ROSE_SVG = encodeURIComponent(`
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#ff4d6d">
+        <circle cx="50" cy="50" r="24" fill="#ff8fab"/>
+        <path d="M50 26c10 0 22 8 22 18s-10 18-22 18S28 54 28 44 40 26 50 26z" fill="#ff4d6d"/>
+        <path d="M50 32c6 0 14 5 14 12s-6 12-14 12-14-5-14-12 8-12 14-12z" fill="#ff6b81"/>
+        <circle cx="50" cy="50" r="8" fill="#b3193a"/>
+      </g>
+      <g fill="#2f5f46" opacity=".9">
+        <ellipse cx="22" cy="62" rx="8" ry="4" transform="rotate(-25 22 62)"/>
+        <ellipse cx="78" cy="62" rx="8" ry="4" transform="rotate(25 78 62)"/>
+      </g>
+    </svg>
+  `);
+
+      function spawnFlower(kind) {
+        const d = document.createElement("div");
+        d.className = "flower-fall";
+        const size = 40 + Math.random() * 28;
+        d.style.setProperty("--size", size + "px");
+        d.style.setProperty("--dur", 8 + Math.random() * 6 + "s");
+        d.style.setProperty("--drift", Math.random() * 40 - 20 + "vw");
+        d.style.setProperty("--rot", (Math.random() * 360).toFixed(0) + "deg");
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.backgroundImage =
+          kind === "roses"
+            ? `url("data:image/svg+xml,${ROSE_SVG}")`
+            : `url("data:image/svg+xml,${SUNFLOWER_SVG}")`;
+        sky.appendChild(d);
+        setTimeout(() => d.remove(), 20000);
+      }
+
+      let rainTimer = null;
+      function startFlowers(kind) {
+        clearInterval(rainTimer);
+        sky.innerHTML = "";
+        for (let i = 0; i < 8; i++) spawnFlower(kind);
+        rainTimer = setInterval(() => {
+          for (let i = 0; i < 2; i++) spawnFlower(kind);
+        }, 420);
+      }
+
+      /* ========= Tema (botones) ========= */
+      const root = document.documentElement;
+      const titleMain = document.getElementById("titleMain");
+      const subtitleMain = document.getElementById("subtitleMain");
+      const footerText = document.getElementById("footerText");
+
+      function setSunflowers() {
+        root.removeAttribute("data-theme");
+        titleMain.textContent = "Flores amarillas para ti";
+        subtitleMain.textContent =
+          "Porque cada día contigo florece algo hermoso.";
+        footerText.textContent = "Hecho con 💛 y flores amarillas.";
+        startFlowers("sunflowers");
+      }
+      function setRoses() {
+        root.setAttribute("data-theme", "roses");
+        titleMain.textContent = "Rosas para tu corazón";
+        subtitleMain.textContent =
+          "De a poquito, nuestro amor florece más y más.";
+        footerText.textContent = "Hecho con 🌹 y cariño infinito.";
+        startFlowers("roses");
+      }
+      document
+        .getElementById("setSun")
+        .addEventListener("click", setSunflowers);
+      document.getElementById("setRose").addEventListener("click", setRoses);
+
+      // Iniciar con Girasoles
+      setSunflowers();
+    </script>
+  </body>
+</html>

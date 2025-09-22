@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>21 de septiembre</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Marcellus&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Paleta clara */
+        --bg1: #fff8e1;
+        --bg2: #fff3c4;
+        --panel: #ffffff;
+        --text: #2f2a1f;
+        --muted: #7a6a4a;
+        --brand: #ffcf33;
+        --brand2: #ffb703;
+        --accent: #6a4a2f;
+        --halo: rgba(255, 207, 51, 0.35);
+        --border: #f2e6b2;
+        --border-2: #f3e6b3;
+      }
+      [data-theme="dark"] {
+        --bg1: #1b1a16;
+        --bg2: #232018;
+        --panel: #201f1a;
+        --text: #f6f2e7;
+        --muted: #c8b68c;
+        --brand: #ffd24a;
+        --brand2: #ffb703;
+        --accent: #ffe08a;
+        --halo: rgba(255, 208, 86, 0.28);
+        --border: #3a3424;
+        --border-2: #4a422a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        background: radial-gradient(
+            1400px 900px at 0% -10%,
+            var(--bg1),
+            transparent 60%
+          ),
+          radial-gradient(1200px 800px at 110% 0%, var(--bg2), transparent 55%),
+          linear-gradient(180deg, #fff0, #fff0), var(--bg1);
+        overflow-x: hidden;
+      }
+
+      /* Hero animado */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        margin: 28px auto 18px;
+        max-width: 1100px;
+        border: 1px solid var(--border);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+        background: linear-gradient(
+          120deg,
+          rgba(255, 231, 150, 0.35),
+          rgba(255, 245, 210, 0.15)
+        );
+      }
+      .heroInner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: clamp(16px, 3.6vw, 28px);
+      }
+      .heroTitle {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        position: relative;
+        isolation: isolate;
+        background: conic-gradient(
+          from 0turn,
+          var(--brand),
+          var(--brand2),
+          var(--brand)
+        );
+        box-shadow: 0 10px 26px var(--halo);
+        animation: spin 10s linear infinite;
+      }
+      .logo::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border-radius: 12px;
+        background: radial-gradient(circle at 30% 30%, #fff6 0 30%, #0000 40%);
+        filter: blur(2px);
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      h1 {
+        font-family: Marcellus, serif;
+        font-size: clamp(22px, 4.2vw, 40px);
+        margin: 0;
+        line-height: 1.1;
+      }
+      .gradientText {
+        background: linear-gradient(90deg, var(--brand), var(--brand2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .heroBtns {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 800;
+        cursor: pointer;
+        color: #3a2a1f;
+        text-decoration: none;
+        background: linear-gradient(180deg, var(--brand), var(--brand2));
+        box-shadow: 0 12px 22px var(--halo);
+      }
+      [data-theme="dark"] .btn {
+        color: #1b150a;
+      }
+      .btn.ghost {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px var(--border);
+        color: var(--text);
+      }
+
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 clamp(12px, 3vw, 24px) 24px;
+      }
+
+      /* Capas de fondo */
+      .bg-petals,
+      .bg-floating,
+      .bg-sparks {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      /* Botones mágicos del hero (románticos) */
+      .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 12px;
+      }
+      .btn-magic {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
+      }
+      .btn-magic:hover {
+        transform: scale(1.08);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+        background: linear-gradient(135deg, #fad0c4, #ff9a9e);
+      }
+      .btn-magic.special {
+        background: linear-gradient(135deg, #f6d365, #fda085);
+      }
+
+      /* (opcional) pulso sutil tipo joya */
+      .btn-magic::after {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(40% 40% at 30% 30%, #fff6, transparent 60%);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .btn-magic:hover::after {
+        opacity: 0.8;
+      }
+      .btn-magic {
+        position: relative;
+      }
+
+      /* Pétalos cayendo (ya existía) */
+      .petal {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border-radius: 72% 20% 72% 20%;
+        background: var(--brand);
+        opacity: 0.9;
+        filter: drop-shadow(0 4px 10px var(--halo));
+        animation: fall var(--t) linear infinite;
+        transform: rotate(40deg);
+      }
+      .petal::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: inherit;
+        background: var(--brand2);
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(20deg);
+        }
+        100% {
+          transform: translateY(110vh) rotate(380deg);
+        }
+      }
+
+      /* (1) FLORES FLOTANTES (suben + brisa + glow) */
+      .floating-wrap {
+        /* NUEVO: contenedor que hace el vaivén (brisa) */
+        position: absolute;
+        bottom: -12vh;
+        left: 0;
+        animation: sway var(--swayDur, 8s) ease-in-out infinite;
+        animation-delay: var(--swayDelay, 0s);
+        --amp: 18px; /* amplitud por defecto (JS puede cambiarla) */
+      }
+      @keyframes sway {
+        0% {
+          transform: translateX(calc(var(--amp) * -1));
+        }
+        50% {
+          transform: translateX(calc(var(--amp)));
+        }
+        100% {
+          transform: translateX(calc(var(--amp) * -1));
+        }
+      }
+
+      .floating-flower {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        filter: drop-shadow(0 4px 8px var(--halo));
+        animation: floatUp var(--dur) linear forwards;
+        opacity: 0.9;
+        --s: 1; /* escala por flor (JS la cambia) */
+        --glow: rgba(255, 210, 80, 0.35); /* color de brillo */
+        box-shadow: 0 0 16px 2px var(--glow); /* ✨ glow */
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(var(--s, 1)) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120vh) scale(var(--s, 1)) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* pétalos ahora con degradiente */
+      .floating-flower .f-petal {
+        position: absolute;
+        width: 16px;
+        height: 24px;
+        border-radius: 60% 60% 60% 60%;
+        transform-origin: bottom center;
+        background: linear-gradient(
+          180deg,
+          var(--p1, #ffd24a),
+          var(--p2, #ffb703)
+        );
+      }
+      .floating-flower .f-center {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--c2, #6b3f2a);
+        top: 8px;
+        left: 8px;
+      }
+
+      /* (3) BRILLOS / PARTÍCULAS */
+      .bg-sparks {
+        mask-image: radial-gradient(
+          circle at 50% 45%,
+          transparent 0 520px,
+          /* centro “limpio” (ajusta 520–600) */ #000 560px
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 45%,
+          transparent 0 520px,
+          #000 560px
+        );
+      }
+      .spark {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        /* colores por variables */
+        background: radial-gradient(
+          circle,
+          var(--sp1, #fff) 0 40%,
+          var(--sp2, #ffd76a) 41% 100%
+        );
+        box-shadow: 0 0 10px 4px var(--sglow, rgba(255, 215, 106, 0.65)),
+          0 0 24px 8px var(--sglow, rgba(255, 215, 106, 0.45));
+        opacity: 0.95;
+        mix-blend-mode: plus-lighter;
+        animation: sparkDrift var(--sdur, 3.5s) linear forwards;
+      }
+
+      @keyframes sparkDrift {
+        0% {
+          transform: translate(0, 0) scale(0.7);
+          opacity: 0.95;
+        }
+        100% {
+          transform: translate(var(--sx, 4vw), var(--sy, -8vh)) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* Grid de tarjetas con tilt/parallax */
+      .grid {
+        display: grid;
+        gap: 16px;
+        margin-top: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border-2);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: relative;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -30% -30% auto -30%;
+        height: 60%;
+        background: radial-gradient(
+          600px 120px at 50% 0,
+          var(--halo),
+          #0000 70%
+        );
+        transform: translateZ(40px);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .card:hover {
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      }
+      .card:hover::before {
+        opacity: 0.8;
+      }
+      .tag {
+        position: absolute;
+        top: 12px;
+        right: -12px;
+        background: linear-gradient(180deg, var(--brand), var(--brand2));
+        color: #3a2a1f;
+        font-weight: 800;
+        padding: 6px 16px;
+        transform: rotate(12deg);
+        border-radius: 999px;
+        box-shadow: 0 10px 18px var(--halo);
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 18px;
+        color: var(--accent);
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      a.btn {
+        color: #3a2a1f;
+      }
+
+      /* Efecto ripple en botones */
+      .btn {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn .r {
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        background: rgba(255, 255, 255, 0.6);
+        animation: rip 0.6s ease-out;
+        pointer-events: none;
+      }
+      @keyframes rip {
+        to {
+          transform: scale(12);
+          opacity: 0;
+        }
+      }
+
+      /* Animación reveal al hacer scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+        filter: blur(6px);
+        transition: all 0.6s ease;
+      }
+      .reveal.on {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* corazon */
+      .heart {
+        position: absolute;
+        font-size: 2rem;
+        color: #ff4d6d;
+        animation: floatHeart 2.5s ease forwards;
+        pointer-events: none;
+      }
+
+      @keyframes floatHeart {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(-60px) scale(1.3);
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-140px) scale(0.8);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Capas del fondo -->
+    <div class="bg-petals" id="bgPetals" aria-hidden="true"></div>
+    <div class="bg-floating" id="bgFloating" aria-hidden="true"></div>
+    <div class="bg-sparks" id="bgSparks" aria-hidden="true"></div>
+
+    <section class="hero">
+      <div class="heroInner">
+        <div class="heroTitle">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>
+              <span class="gradientText">Feliz 21 de septiembre</span> — Inicio
+            </h1>
+            <div class="subtitle">
+              Un jardín de sentimeintos. 🌼✨
+            </div>
+          </div>
+        </div>
+        <div class="hero-buttons">
+          <!-- <button class="btn-magic" id="btn-flowers">
+            🌸 Lluvia de Flores
+          </button>
+          <button class="btn-magic" id="btn-sparks">✨ Encender Brillos</button>
+          <button class="btn-magic" id="btn-surprise">🎁 Sorpresa</button>
+          <button class="btn-magic special" id="btn-print">
+            🖨️ Guardar Recuerdo
+          </button> -->
+          <button class="btn-magic heart-btn" id="btn-heart">
+            💖 Enviar Corazón
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="grid">
+        <article class="card reveal tilt">
+          <span class="tag">#1</span>
+          <h3>🌻 Flores Amarillas para Ti</h3>
+          <p>
+            Una cartita sencilla pero llena de amor, con pétalos cayendo solo
+            para ti.
+          </p>
+          <div class="actions">
+            <a class="btn" href="regalo1.html" target="_blank">Abrir</a>
+          </div>
+        </article>
+
+        <article class="card reveal tilt">
+          <span class="tag">#2</span>
+          <h3>🌹 Jardín de Nuestro Amor</h3>
+          <p>
+            Un rincón donde florecen girasoles y rosas, como símbolo de todo lo
+            que siento por ti.
+          </p>
+          <div class="actions">
+            <a class="btn" href="regalo3.html" target="_blank">Abrir</a>
+          </div>
+        </article>
+
+        <article class="card reveal tilt">
+          <span class="tag">#3</span>
+          <h3>✨ Pradera de Recuerdos</h3>
+          <p>
+            Un paisaje lleno de flores y promesas, recordándote que siempre
+            quiero estar contigo.
+          </p>
+          <div class="actions">
+            <a class="btn" href="regalo4.html" target="_blank">Abrir</a>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        Hecho con ❤️‍🔥 y un millón de pensamientos bonitos solo para ti ✨
+      </footer>
+    </div>
+
+    <script>
+      // ========= THEME =========
+      const root = document.documentElement;
+      const saved = localStorage.getItem("theme");
+      if (saved) root.setAttribute("data-theme", saved);
+
+      // SI YA NO HAY BOTÓN DE TEMA, ELIMINA este bloque ↓
+      // O protégelo así para que no falle si el botón no existe:
+      const btnTheme = document.getElementById("toggleTheme");
+      if (btnTheme) {
+        btnTheme.addEventListener("click", () => {
+          const cur = root.getAttribute("data-theme");
+          const next = cur === "dark" ? "" : "dark";
+          if (next) root.setAttribute("data-theme", next);
+          else root.removeAttribute("data-theme");
+          localStorage.setItem("theme", next);
+        });
+      }
+
+      // ========= PETALS (rain) =========
+      const bgPetals = document.getElementById("bgPetals");
+      let raining = true;
+      function spawnPetal() {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDelay = Math.random() * -6 + "s";
+        p.style.animationDuration = 6 + Math.random() * 8 + "s";
+        p.style.opacity = (0.6 + Math.random() * 0.4).toFixed(2);
+        bgPetals.appendChild(p);
+        setTimeout(() => p.remove(), 15000);
+      }
+      let petalTimer = setInterval(() => {
+        if (raining) for (let i = 0; i < 2; i++) spawnPetal();
+      }, 400);
+      // fin
+
+      // ========= FLOATING FLOWERS (rise + sway + glow + gradient petals) =========
+      const bgFloating = document.getElementById("bgFloating");
+      let floatingOn = true;
+
+      const palettes = [
+        { c1: "#ffd24a", c2: "#6b3f2a" }, // amarillo
+        { c1: "#ff8fab", c2: "#6b2f45" }, // rosa
+        { c1: "#8ac926", c2: "#355070" }, // verde
+        { c1: "#1982c4", c2: "#2b3a67" }, // azul
+        { c1: "#ff595e", c2: "#78290f" }, // rojo
+        { c1: "#b5179e", c2: "#450920" }, // magenta
+        { c1: "#f7b267", c2: "#7a4b25" }, // durazno
+        { c1: "#9b5de5", c2: "#351c75" }, // violeta
+      ];
+
+      // utilidades simples para aclarar/oscurecer un color
+      function hexToHsl(hex) {
+        hex = hex.replace("#", "");
+        let r, g, b;
+        if (hex.length === 3) {
+          r = parseInt(hex[0] + hex[0], 16);
+          g = parseInt(hex[1] + hex[1], 16);
+          b = parseInt(hex[2] + hex[2], 16);
+        } else {
+          r = parseInt(hex.slice(0, 2), 16);
+          g = parseInt(hex.slice(2, 4), 16);
+          b = parseInt(hex.slice(4, 6), 16);
+        }
+        r /= 255;
+        g /= 255;
+        b /= 255;
+        const max = Math.max(r, g, b),
+          min = Math.min(r, g, b);
+        let h = 0,
+          s = 0,
+          l = (max + min) / 2,
+          d = max - min;
+        if (d) {
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case r:
+              h = (g - b) / d + (g < b ? 6 : 0);
+              break;
+            case g:
+              h = (b - r) / d + 2;
+              break;
+            case b:
+              h = (r - g) / d + 4;
+          }
+          h /= 6;
+        }
+        return { h, s, l };
+      }
+      function hslToCss({ h, s, l }) {
+        return `hsl(${(h * 360).toFixed(0)} ${(s * 100).toFixed(0)}% ${(
+          l * 100
+        ).toFixed(0)}%)`;
+      }
+      function shade(hex, delta) {
+        const hsl = hexToHsl(hex);
+        hsl.l = Math.min(1, Math.max(0, hsl.l + delta));
+        return hslToCss(hsl);
+      }
+
+      function spawnFloatingFlower() {
+        const { c1, c2 } =
+          palettes[Math.floor(Math.random() * palettes.length)];
+
+        // CONTENEDOR que hace el vaivén (brisa)
+        const wrap = document.createElement("div");
+        wrap.className = "floating-wrap";
+        wrap.style.left = Math.random() * 100 + "vw";
+        wrap.style.setProperty("--amp", 10 + Math.random() * 26 + "px"); // amplitud
+        wrap.style.setProperty("--swayDur", 6 + Math.random() * 6 + "s"); // duración
+        wrap.style.setProperty("--swayDelay", Math.random() * -4 + "s"); // desfase
+
+        // FLOR que sube
+        const f = document.createElement("div");
+        f.className = "floating-flower";
+
+        // duración vertical
+        f.style.setProperty("--dur", 16 + Math.random() * 12 + "s");
+
+        // tamaños variados
+        const scale = 0.6 + Math.random() * 1.4; // 0.6x–2.0x
+        f.style.setProperty("--s", scale);
+
+        // nº de pétalos aleatorio
+        const petals = 6 + Math.floor(Math.random() * 7); // 6..12
+
+        // degradiente para pétalos (claro -> oscuro)
+        const p1 = shade(c1, 0.18);
+        const p2 = shade(c1, -0.1);
+
+        // crear pétalos
+        for (let i = 0; i < petals; i++) {
+          const p = document.createElement("div");
+          p.className = "f-petal";
+          p.style.setProperty("--p1", p1);
+          p.style.setProperty("--p2", p2);
+          p.style.transform = `rotate(${
+            i * (360 / petals)
+          }deg) translateY(-8px)`;
+          f.appendChild(p);
+        }
+
+        // centro
+        const cc = document.createElement("div");
+        cc.className = "f-center";
+        cc.style.background = c2;
+        f.appendChild(cc);
+
+        wrap.appendChild(f);
+        bgFloating.appendChild(wrap);
+
+        setTimeout(() => wrap.remove(), 28000);
+      }
+
+      // densidad de flores (más chico = más flores)
+      let floatTimer = setInterval(() => {
+        if (floatingOn) spawnFloatingFlower();
+      }, 900);
+
+      // ========= SPARKS (multicolor + fireworks) =========
+      const bgSparks = document.getElementById("bgSparks");
+      let sparksOn = true;
+
+      // Paletas de colores (puedes agregar más)
+      const SPARK_COLORS = [
+        { sp1: "#ffffff", sp2: "#ffd76a", glow: "rgba(255,215,106,.65)" }, // dorado
+        { sp1: "#ffffff", sp2: "#ff8fab", glow: "rgba(255,140,171,.55)" }, // rosa
+        { sp1: "#ffffff", sp2: "#9b5de5", glow: "rgba(155,93,229,.55)" }, // violeta
+        { sp1: "#ffffff", sp2: "#00c2ff", glow: "rgba(0,194,255,.55)" }, // celeste
+        { sp1: "#ffffff", sp2: "#8ac926", glow: "rgba(138,201,38,.50)" }, // verde
+        { sp1: "#ffffff", sp2: "#ff595e", glow: "rgba(255,89,94,.55)" }, // rojo
+      ];
+
+      function spawnSpark(
+        x = null,
+        y = null,
+        dx = null,
+        dy = null,
+        dur = null,
+        palette = null
+      ) {
+        const s = document.createElement("div");
+        s.className = "spark";
+
+        // posición inicial (aleatoria si no se pasa)
+        s.style.left = (x ?? Math.random() * 100) + "vw";
+        s.style.top = (y ?? Math.random() * 100) + "vh";
+
+        // colores
+        const pal =
+          palette ??
+          SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+        s.style.setProperty("--sp1", pal.sp1);
+        s.style.setProperty("--sp2", pal.sp2);
+        s.style.setProperty("--sglow", pal.glow);
+
+        // desplazamiento y duración
+        if (dx == null) dx = Math.random() * 10 - 5 + "vw"; // -5vw..+5vw
+        if (dy == null) dy = -8 - Math.random() * 12 + "vh"; // hacia arriba
+        s.style.setProperty("--sx", dx);
+        s.style.setProperty("--sy", dy);
+        s.style.setProperty("--sdur", (dur ?? 3 + Math.random() * 2) + "s");
+
+        bgSparks.appendChild(s);
+        setTimeout(() => s.remove(), 5500);
+      }
+
+      // Densidad base de chispas “ambientales”
+      let sparkTimer = setInterval(() => {
+        if (!sparksOn) return;
+        for (let i = 0; i < 4; i++) spawnSpark();
+      }, 300);
+
+      // Fireworks: ráfaga radial
+      function fireworkBurst(vw, vh) {
+        const parts = 42; // cantidad de partículas
+        const pal =
+          SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+        const radiusVW = 12 + Math.random() * 10; // radio de expansión (en vw)
+        const dur = 2.5 + Math.random() * 1.2; // duración por partícula
+
+        for (let i = 0; i < parts; i++) {
+          const ang = (i / parts) * Math.PI * 2;
+          // convertimos a desplazamiento en vw/vh para cubrir pantalla
+          const dx = (Math.cos(ang) * radiusVW).toFixed(2) + "vw";
+          const dy = (Math.sin(ang) * radiusVW * 0.56 * -1).toFixed(2) + "vh"; // 0.56 ≈ vw→vh ratio
+          spawnSpark(vw, vh, dx, dy, dur, pal);
+        }
+
+        // destello central sutil
+        const flash = document.createElement("div");
+        flash.className = "spark";
+        flash.style.left = vw + "vw";
+        flash.style.top = vh + "vh";
+        flash.style.width = "20px";
+        flash.style.height = "20px";
+        flash.style.setProperty("--sp1", pal.sp1);
+        flash.style.setProperty("--sp2", pal.sp2);
+        flash.style.setProperty("--sglow", pal.glow);
+        flash.style.animationDuration = "1.2s";
+        flash.style.setProperty("--sx", "0");
+        flash.style.setProperty("--sy", "-2vh");
+        bgSparks.appendChild(flash);
+        setTimeout(() => flash.remove(), 1500);
+      }
+
+      // Ráfagas automáticas cada cierto tiempo
+      let fireworksTimer = setInterval(() => {
+        if (!sparksOn) return;
+        const vw = 15 + Math.random() * 70; // evita bordes
+        const vh = 40 + Math.random() * 40; // mitad inferior-superior
+        fireworkBurst(vw, vh);
+      }, 6000);
+
+      // Burst manual al click en zonas vacías
+      /* document.addEventListener("click", (e) => {
+        const target = e.target.closest(
+          ".card, .btn, a, input, textarea, select"
+        );
+        if (target) return;
+        const vw = (e.clientX / window.innerWidth) * 100;
+        const vh = (e.clientY / window.innerHeight) * 100;
+        fireworkBurst(vw, vh);
+      }); */
+
+      // ========= TILT / PARALLAX TARJETAS =========
+      document.querySelectorAll(".tilt").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `rotateY(${x * 10}deg) rotateX(${
+            -y * 10
+          }deg) translateZ(0)`;
+        });
+        card.addEventListener(
+          "mouseleave",
+          () => (card.style.transform = "none")
+        );
+      });
+
+      // ========= REVEAL SCROLL =========
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const it of entries) {
+            if (it.isIntersecting) it.target.classList.add("on");
+          }
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // ========= RIPPLE =========
+      function ripple(e) {
+        const b = e.currentTarget;
+        const r = document.createElement("span");
+        r.className = "r";
+        const d = Math.max(b.clientWidth, b.clientHeight);
+        r.style.width = r.style.height = d + "px";
+        const rect = b.getBoundingClientRect();
+        r.style.left = e.clientX - rect.left - d / 2 + "px";
+        r.style.top = e.clientY - rect.top - d / 2 + "px";
+        b.appendChild(r);
+        setTimeout(() => r.remove(), 600);
+      }
+      document
+        .querySelectorAll(".btn-magic")
+        .forEach((btn) => btn.addEventListener("click", ripple));
+
+      // ========= TOGGLES =========
+      /* document.getElementById("toggleRain").addEventListener("click", (e) => {
+          e.preventDefault();
+          raining = !raining;
+          if (!raining) {
+            bgPetals.innerHTML = "";
+          }
+        });
+        document.getElementById("toggleFloat").addEventListener("click", (e) => {
+          e.preventDefault();
+          floatingOn = !floatingOn;
+          if (!floatingOn) {
+            bgFloating.innerHTML = "";
+          }
+        });
+        document.getElementById("toggleSparks").addEventListener("click", (e) => {
+          e.preventDefault();
+          sparksOn = !sparksOn;
+          if (!sparksOn) {
+            bgSparks.innerHTML = "";
+          }
+        });
+      */
+      // ========= BOTONES MÁGICOS (nuevos) =========
+      const btnFlowers = document.getElementById("btn-flowers");
+      const btnSparks = document.getElementById("btn-sparks");
+      const btnSurprise = document.getElementById("btn-surprise");
+      const btnPrint = document.getElementById("btn-print");
+
+      if (btnFlowers) {
+        btnFlowers.addEventListener("click", () => {
+          floatingOn = !floatingOn;
+          if (!floatingOn) document.getElementById("bgFloating").innerHTML = "";
+        });
+      }
+      if (btnSparks) {
+        btnSparks.addEventListener("click", () => {
+          sparksOn = !sparksOn;
+          if (!sparksOn) document.getElementById("bgSparks").innerHTML = "";
+        });
+      }
+      if (btnSurprise) {
+        btnSurprise.addEventListener("click", () => fireworkBurst(50, 55));
+      }
+      if (btnPrint) {
+        btnPrint.addEventListener("click", () => window.print());
+      }
+
+      // Botón de corazón
+      document.getElementById("btn-heart").addEventListener("click", () => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+
+        // posición inicial (centro de la ventana)
+        heart.style.left = "50%";
+        heart.style.top = "60%";
+        heart.style.transform = "translateX(-50%)";
+
+        document.body.appendChild(heart);
+
+        // quitar después de animación
+        setTimeout(() => heart.remove(), 2500);
+      });
+    </script>
+  </body>
+</html>

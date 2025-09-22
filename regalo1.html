@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lluvia de Flores Amarillas + Mensajes</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --text: #2f2a1f;
+        --accent: #5a4631;
+        --bg1: #fff6cf;
+        --bg2: #fff1b8;
+        --goldBorder: #f3e5a5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        color: var(--text);
+        font-family: Inter, system-ui, Arial;
+        background: radial-gradient(
+            1400px 900px at 0% -10%,
+            var(--bg1),
+            transparent 60%
+          ),
+          radial-gradient(1200px 800px at 110% 0%, var(--bg2), transparent 55%),
+          linear-gradient(180deg, #fff, #fff8e8);
+      }
+
+      /* capa donde caen las flores */
+      .stage {
+        position: fixed;
+        inset: 0;
+      }
+
+      /* controles */
+      .ui {
+        position: absolute;
+        inset: 16px 16px auto auto;
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+      }
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 800;
+        cursor: pointer;
+        background: linear-gradient(180deg, #ffd24a, #ffb703);
+        color: #3a2a1f;
+        box-shadow: 0 10px 18px rgba(255, 207, 51, 0.28);
+      }
+      .btn.secondary {
+        background: #fff7cf;
+        box-shadow: inset 0 0 0 1px #f0da88;
+      }
+
+      /* mensaje central con marco elegante */
+      .messageWrap {
+        position: absolute;
+        inset: 12vh 0 auto 0;
+        display: grid;
+        place-items: center;
+        padding: 0 18px;
+        pointer-events: none;
+      }
+      .frame {
+        position: relative;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.86);
+        padding: 18px 22px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+        border: 2px solid var(--goldBorder);
+      }
+      h1 {
+        font-family: Marcellus, serif;
+        margin: 0;
+        letter-spacing: 0.2px;
+        font-size: clamp(28px, 7.2vw, 64px);
+        line-height: 1.06;
+        color: var(--accent);
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+        transition: all 0.6s ease;
+      }
+      h1.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* flores amarillas que caen */
+      .fall {
+        position: absolute;
+        top: -10vh;
+        width: 24px;
+        height: 24px;
+        animation: fall var(--dur) linear forwards;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+      }
+      .flower {
+        position: relative;
+        width: 24px;
+        height: 24px;
+      }
+      .petal {
+        position: absolute;
+        width: 14px;
+        height: 20px;
+        border-radius: 60%;
+        background: var(--c1);
+        transform-origin: bottom center;
+      }
+      .center {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--c2);
+        top: 6px;
+        left: 6px;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 0.95;
+        }
+        100% {
+          transform: translateY(112vh) translateX(var(--drift)) rotate(360deg);
+          opacity: 0.95;
+        }
+      }
+
+      .credit {
+        position: absolute;
+        inset: auto 10px 8px auto;
+        font-size: 12px;
+        color: #7a6a45;
+        opacity: 0.8;
+      }
+      @media (max-height: 640px) {
+        .messageWrap {
+          inset: 6vh 0 auto 0;
+        }
+      }
+      @media print {
+        .ui,
+        .credit {
+          display: none;
+        }
+        body {
+          background: #fff;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage"></div>
+
+    <div class="ui">
+      <button class="btn" id="btnPlay">▶️ Reproducir</button>
+      <button class="btn secondary" id="btnReplay">⟲ Reiniciar</button>
+    </div>
+
+    <div class="messageWrap">
+      <div class="frame"><h1 id="msg"></h1></div>
+    </div>
+
+    <div class="credit">Flores amarillas + mensajes románticos</div>
+
+    <script>
+      /* ========= CONFIGURACIÓN ========= */
+
+      /* Mensajes románticos (puedes editarlos) */
+      const SCHEDULE = [
+        { t: 1.0, text: "Eres el motivo de mis sonrisas más sinceras 🌼" },
+        { t: 4.0, text: "A tu lado todo tiene más color ✨" },
+        { t: 7.5, text: "Cada instante contigo es un regalo 💛" },
+        { t: 11.0, text: "Mi corazón late más fuerte cuando estás cerca 💫" },
+        { t: 12.5, text: "Hoy, mañana y siempre… te amo ❤️‍🔥" },
+        { t: 14.5, text: "#18❤️‍🔥" },
+      ];
+
+      const MSG_DURATION = 3.0; // tiempo visible de cada mensaje (s)
+
+      /* Paleta SOLO amarillos */
+      const COLORS = [
+        { c1: "#ffd24a", c2: "#6b3f2a" }, // amarillo cálido
+        { c1: "#ffeb99", c2: "#a67c00" }, // amarillo claro
+        { c1: "#f7d774", c2: "#946200" }, // dorado
+        { c1: "#ffe066", c2: "#8c6d1f" }, // amarillo pastel
+      ];
+
+      /* ========= LÓGICA ========= */
+      const stage = document.getElementById("stage");
+      const msgEl = document.getElementById("msg");
+      const btnPlay = document.getElementById("btnPlay");
+      const btnReplay = document.getElementById("btnReplay");
+
+      let startTime = null,
+        timer = null,
+        raf = null,
+        shownIndex = -1,
+        finished = false;
+
+      function dropFlower() {
+        const d = document.createElement("div");
+        d.className = "fall";
+        const dur = 6 + Math.random() * 5;
+        const drift = Math.random() * 40 - 20 + "vw";
+        d.style.setProperty("--dur", dur + "s");
+        d.style.setProperty("--drift", drift);
+        d.style.left = Math.random() * 100 + "vw";
+
+        const { c1, c2 } = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const f = document.createElement("div");
+        f.className = "flower";
+        for (let i = 0; i < 8; i++) {
+          const p = document.createElement("div");
+          p.className = "petal";
+          p.style.setProperty("--c1", c1);
+          p.style.transform = `rotate(${i * 45}deg) translateY(-7px)`;
+          f.appendChild(p);
+        }
+        const c = document.createElement("div");
+        c.className = "center";
+        c.style.setProperty("--c2", c2);
+        f.appendChild(c);
+
+        d.appendChild(f);
+        d.addEventListener("animationend", () => d.remove());
+        stage.appendChild(d);
+      }
+
+      function startRain() {
+        timer = setInterval(() => {
+          for (let i = 0; i < 2; i++) dropFlower();
+        }, 380);
+      }
+      function stopRain() {
+        clearInterval(timer);
+        timer = null;
+      }
+
+      function showMessage(text) {
+        msgEl.textContent = text;
+        // re-disparo de la animación de entrada
+        msgEl.classList.remove("show");
+        requestAnimationFrame(() => msgEl.classList.add("show"));
+      }
+
+      function clock(t) {
+        if (!startTime) startTime = t;
+        const elapsed = (t - startTime) / 1000;
+
+        // mostrar mensajes
+        const nextIndex = shownIndex + 1;
+        if (nextIndex < SCHEDULE.length && elapsed >= SCHEDULE[nextIndex].t) {
+          shownIndex = nextIndex;
+          showMessage(SCHEDULE[nextIndex].text);
+        }
+
+        // cuando termina el último mensaje, detenemos lluvia y dejamos el mensaje final fijo
+        const endAt = SCHEDULE.at(-1).t + MSG_DURATION;
+        if (elapsed >= endAt && !finished) {
+          finished = true;
+          stopRain();
+        }
+
+        raf = requestAnimationFrame(clock);
+      }
+
+      function play() {
+        // reinicia estado y arranca
+        if (raf) cancelAnimationFrame(raf);
+        if (timer) stopRain();
+        finished = false;
+        startTime = null;
+        shownIndex = -1;
+        msgEl.textContent = "";
+        msgEl.classList.remove("show");
+        document.querySelectorAll(".fall").forEach((n) => n.remove());
+
+        // arranque
+        startRain();
+        // algunas flores iniciales
+        for (let i = 0; i < 6; i++) dropFlower();
+
+        raf = requestAnimationFrame(clock);
+      }
+
+      function replay() {
+        play();
+      }
+
+      /* eventos */
+      window.addEventListener("load", play);
+      btnPlay.addEventListener("click", play);
+      btnReplay.addEventListener("click", replay);
+    </script>
+  </body>
+</html>

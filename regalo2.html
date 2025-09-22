@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lluvia de Flores + Textos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff8f0;
+        --panel: #ffffff;
+        --text: #2f2a1f;
+        --gold: rgba(255, 200, 70, 0.3);
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #fff, #fff7ef);
+        font-family: Inter, system-ui, Arial;
+        color: var(--text);
+        overflow: hidden;
+      }
+      .wrap {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+      .msg {
+        position: absolute;
+        top: 14%;
+        text-align: center;
+      }
+      h1 {
+        font-family: Marcellus, serif;
+        margin: 0 0 8px;
+        font-size: clamp(24px, 6vw, 54px);
+      }
+      p {
+        opacity: 0.8;
+      }
+      .petal {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-radius: 70% 20% 70% 20%;
+        background: #ffc938;
+        filter: drop-shadow(0 6px 12px var(--gold));
+        opacity: 0.9;
+        transform: rotate(35deg);
+        animation: fall var(--t) linear infinite;
+      }
+      .petal::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        border-radius: inherit;
+        background: #ffb703;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(20deg);
+        }
+        100% {
+          transform: translateY(110vh) rotate(380deg);
+        }
+      }
+      .flower {
+        position: absolute;
+        top: -30px;
+        left: var(--x);
+        width: 26px;
+        height: 26px;
+        animation: down var(--d) linear forwards;
+        filter: drop-shadow(0 6px 12px var(--gold));
+      }
+      .pt {
+        position: absolute;
+        width: 14px;
+        height: 20px;
+        border-radius: 60%;
+        background: var(--c, #ff8fb2);
+        transform-origin: bottom center;
+      }
+      .ct {
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        background: #5a3a2c;
+      }
+      @keyframes down {
+        to {
+          transform: translateY(110vh) rotate(300deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="msg">
+        <h1 id="t">Te quiero</h1>
+        <p>Mensajes que cambian mientras caen flores</p>
+      </div>
+    </div>
+    <script>
+      const lines = [
+        "Te quiero",
+        "Gracias por estar",
+        "Eres mi sol",
+        "Contigo, todo es mejor",
+        "Hoy y siempre ❤️",
+      ];
+      let i = 0;
+      setInterval(() => {
+        document.getElementById("t").textContent = lines[i++ % lines.length];
+      }, 2000);
+      function petalo() {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 6 + Math.random() * 8 + "s";
+        p.style.animationDelay = Math.random() * -6 + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 15000);
+      }
+      setInterval(() => {
+        for (let i = 0; i < 2; i++) petalo();
+      }, 380);
+      function flor() {
+        const f = document.createElement("div");
+        f.className = "flower";
+        f.style.setProperty("--x", Math.random() * 100 + "vw");
+        f.style.setProperty("--d", 8 + Math.random() * 6 + "s");
+        const colors = ["#ff8fb2", "#ffd166", "#9b5de5", "#06d6a0", "#ffc6ff"];
+        for (let k = 0; k < 8; k++) {
+          const p = document.createElement("div");
+          p.className = "pt";
+          p.style.setProperty(
+            "--c",
+            colors[Math.floor(Math.random() * colors.length)]
+          );
+          p.style.transform = `rotate(${k * 45}deg) translateY(-8px)`;
+          f.appendChild(p);
+        }
+        const c = document.createElement("div");
+        c.className = "ct";
+        f.appendChild(c);
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 16000);
+      }
+      setInterval(flor, 900);
+    </script>
+  </body>
+</html>
